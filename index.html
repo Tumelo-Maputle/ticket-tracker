@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IT Ticket Tracker</title>
+<style>
+body { font-family: Arial; background: #0f172a; color: white; text-align: center; padding: 20px; }
+input, select { padding: 10px; margin: 5px; border-radius: 8px; border: none; width: 80%; }
+button { background: #38bdf8; padding: 10px 20px; border: none; border-radius: 8px; font-weight: bold; }
+.ticket { background: white; color: black; padding: 12px; margin: 10px auto; width: 85%; border-radius: 10px; text-align: left; }
+</style>
+</head>
+<body>
+<h1>IT Ticket Tracker</h1>
+<p>By Tumelo Maputle | Cloud Engineer</p>
+
+<input id="title" placeholder="Ticket Title - e.g. Printer not working">
+<br>
+<input id="user" placeholder="User Name - e.g. Thabo">
+<br>
+<select id="priority">
+<option>Low</option><option>Medium</option><option>High</option>
+</select>
+<br>
+<button onclick="addTicket()">Add Ticket</button>
+
+<div id="list"></div>
+
+<script>
+function addTicket(){
+let t=document.getElementById('title').value;
+let u=document.getElementById('user').value;
+let p=document.getElementById('priority').value;
+if(!t) return alert('Type a ticket title!');
+let div=document.createElement('div');
+div.className='ticket';
+div.innerHTML='<b>'+t+'</b><br>From: '+u+' | Priority: '+p+' | Status: Open <br><button onclick="this.parentElement.remove()">Close Ticket</button>';
+document.getElementById('list').appendChild(div);
+document.getElementById('title').value='';
+}
+</script>
+</body>
+</html>
